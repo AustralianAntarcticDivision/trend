@@ -103,7 +103,7 @@ function build(status, series) {
   const srcsel = $("#srcsel");
   if (snames.length > 1) {
     const o = document.createElement("option");
-    o.value = "both"; o.textContent = "Both"; srcsel.appendChild(o);
+    o.value = "both"; o.textContent = snames.length > 2 ? "All" : "Both"; srcsel.appendChild(o);
   }
   for (const nm of snames) {
     const o = document.createElement("option");
@@ -201,7 +201,8 @@ function build(status, series) {
   }
 
   function drawDoy(svg, w, h, m, leg) {
-    // "Both": the longer record supplies the gray climatological
+    // "Both" ("All" for three sources, trend.t2m's mean, max and min):
+    // the longer record supplies the gray climatological
     // backdrop; the current year is drawn once per source in its color,
     // so the products are compared on the same day axis and context.
     const srcs = (state.src === "both" ? snames : [state.src]).filter(has);
@@ -247,7 +248,7 @@ function build(status, series) {
         .attr("stroke", c).attr("stroke-width", 2.2);
       const lastP = pts[pts.length - 1];
       svg.append("text").attr("x", x(lastP.doy) + 6)
-        .attr("y", y(lastP.v) + (srcs.length > 1 ? (j ? 12 : -6) : 0))
+        .attr("y", y(lastP.v) + (srcs.length > 2 ? (j - 1) * 13 : srcs.length > 1 ? (j ? 12 : -6) : 0))
         .attr("dominant-baseline", "middle").attr("font-size", 12)
         .attr("font-weight", 650).attr("fill", c)
         .text(srcs.length > 1 ? `${cur} ${lab(nm)}` : cur);

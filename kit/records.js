@@ -124,5 +124,43 @@ window.TREND_RECORDS = {
     status: { fresh: [30, 60], ghost: "cdr-sic", region: "global", unit: "M km2", digits: 2,
       meta: "daily fields, refreshed weekly",
       note: "Sea ice area (million km2): concentration times pixel area, summed straight from the sums." }
+  },
+
+  t2m: {
+    title: "trend.t2m", label: "Air temperature",
+    site: "https://mdsumner.github.io/trend.t2m/",
+    bucket: "aad-derived/trend-t2m",
+    unit: "C", digits: 2, value: "mean_degc",
+    tip: c => `mean ${c.mean} C &middot; trend ${c.trend ?? "-"} C/dec`,
+    metrics: {
+      trend: { label: "Trend (C/decade)", lim: 1, type: "div", digits: 2 },
+      anom:  { label: "Last 12 months vs 1991-2020 (C)", lim: 3, type: "div", digits: 2 },
+      mean:  { label: "Mean temperature (C)", type: "seq", digits: 1 }
+    },
+    // three statistics of the same 24 hourly ERA5 2 m temperatures per
+    // UTC day, each its own store (sums/<source>/)
+    sources: {
+      "era5-t2m":  { label: "Mean", long: "ERA5 daily mean 2 m temperature", col: "--series-1" },
+      "era5-tmax": { label: "Max", long: "ERA5 daily maximum (of the hourly values)", col: "--series-2" },
+      "era5-tmin": { label: "Min", long: "ERA5 daily minimum (of the hourly values)", col: "--series-3" }
+    },
+    combos: {
+      dtr: { label: "Diurnal range (max - min)", a: "era5-tmax", b: "era5-tmin", vars: ["tmax", "tmin"],
+        metrics: {
+          trend: { label: "Diurnal range trend (C/decade)", lim: 0.3, type: "div", digits: 3 },
+          anom:  { label: "Diurnal range, last 12 months vs 1991-2020 (C)", lim: 1, type: "div", digits: 2 },
+          mean:  { label: "Mean diurnal range (C)", type: "seq", digits: 1 }
+        } }
+    },
+    code: {
+      hdr: "preliminary (ERA5T) days are replaced when final ERA5 arrives",
+      store: ["object storage. Values are degrees C, weighted by cos(latitude).",
+              "The full record is ~17,500 files per source, so"],
+      source: ["The daily fields (COGs, degrees C, ERA5's 0.25 deg grid) are public",
+               "too (pixel-level work): https://projects.pawsey.org.au/",
+               "  aad-derived/trend-t2m/daily/<t2m|tmax|tmin>/<YYYY>/"]
+    },
+    status: { fresh: [9, 16], ghost: "era5-t2m", region: "global",
+      note: "Area-weighted mean 2 m air temperature (C) straight from the sums; the global daily mean is Copernicus Climate Pulse's series." }
   }
 };

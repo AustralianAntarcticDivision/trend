@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>trend - ocean climate records</title>
-<meta name="description" content="Continuously updated ocean climate records (sea surface temperature, sea level, chlorophyll-a, sea ice) reduced to exact, mergeable statistics on a global discrete grid.">
+<title>trend - ocean and air climate records</title>
+<meta name="description" content="Continuously updated climate records (sea surface temperature, sea level, chlorophyll-a, sea ice, near-surface air temperature) reduced to exact, mergeable statistics on a global discrete grid.">
 <style>
 
   .viz-root {
@@ -83,7 +83,8 @@
   <h1>trend</h1>
 </header>
 
-<p class="lede">Daily satellite records of the ocean, reduced once to exact,
+<p class="lede">Daily satellite records of the ocean, and a reanalysis of the
+air above land and sea, reduced once to exact,
 mergeable statistics on a global grid and kept current. Any region, any
 period, any combination: computed from the sums in seconds, without
 re-reading the archives.</p>
@@ -114,6 +115,12 @@ re-reading the archives.</p>
     <ul><li>updated weekly; explorer (polar view, with the other records on the same cells), status</li><li>day of advance and retreat, ice season duration, per ice year</li><li>the ice-edge bloom, with trend.chl</li></ul>
     <a class="go" href="https://mdsumner.github.io/trend.ice/">trend.ice &rarr;</a>
   </div>
+  <div class="card">
+    <h3><a href="https://mdsumner.github.io/trend.t2m/">Air temperature</a></h3>
+    <p class="src">ERA5 2 m temperature (Copernicus reanalysis, hourly, 0.25&deg;, from 1979): daily mean, maximum and minimum</p>
+    <ul><li>updated daily, about a week behind real time</li><li>explorer (with the diurnal range), status, method</li><li>global mean checked against Copernicus Climate Pulse</li></ul>
+    <a class="go" href="https://mdsumner.github.io/trend.t2m/">trend.t2m &rarr;</a>
+  </div>
 </div>
 
 <h2>How it works</h2>
@@ -143,6 +150,8 @@ Pawsey's Setonix, and the sums are published to Pawsey object storage.</p>
       <td>3.16 mm/yr; published altimetry about 3.1&ndash;3.3</td></tr>
   <tr><td>leading mode against NOAA&rsquo;s Oceanic Ni&ntilde;o Index</td>
       <td>r = 0.96 (SST), 0.94 (sea level), peaking at zero lag</td></tr>
+  <tr><td>global daily mean air temperature against Copernicus Climate Pulse</td>
+      <td>equal to its 3 decimals (1979-01-01, 2010-07-15, 2026-11-29)</td></tr>
   <tr><td>orientation and content of one date per record, mapped</td>
       <td>El Ni&ntilde;o tongue (1997), bloom and gyres (2010)</td></tr>
 </table>
@@ -192,10 +201,13 @@ anonymously over https:</p>
   <li><a class="mono" href="https://projects.pawsey.org.au/aad-derived/trend-sla/manifest.json">aad-derived/trend-sla/manifest.json</a></li>
   <li><a class="mono" href="https://projects.pawsey.org.au/aad-derived/trend-chl/manifest.json">aad-derived/trend-chl/manifest.json</a></li>
   <li><a class="mono" href="https://projects.pawsey.org.au/aad-derived/trend-ice/s2/manifest.json">aad-derived/trend-ice/s2/manifest.json</a></li>
+  <li><a class="mono" href="https://projects.pawsey.org.au/aad-derived/trend-t2m/manifest.json">aad-derived/trend-t2m/manifest.json</a></li>
 </ul>
 <p>Sea ice seasonality is also published as per-ice-year GeoTIFFs under
 <span class="mono">aad-derived/trend-ice/</span>; see the
-<a href="https://mdsumner.github.io/trend.ice/data.html">trend.ice data page</a>.</p>
+<a href="https://mdsumner.github.io/trend.ice/data.html">trend.ice data page</a>.
+The daily air temperature fields (mean, maximum, minimum) are published
+as COGs under <span class="mono">aad-derived/trend-t2m/daily/</span>.</p>
 <p>Every site opens on the same S2 cell explorer. It writes runnable
 R, Python and SQL for any selection of cells against these files, and a
 selection carries from one record to another: the trend.ice explorer
@@ -208,7 +220,8 @@ with funding from the Australian Government and the Government of
 Western Australia. Data: NOAA OISST v2.1; GHRSST Level 4 MUR (NASA JPL);
 NSIDC Sea Ice Concentration CDR;
 E.U. Copernicus Marine Service Information; ESA Ocean Colour Climate
-Change Initiative, version 6.0.</p>
+Change Initiative, version 6.0; Copernicus Climate Change Service
+information (ERA5, Hersbach et al. 2020), read from Google's ARCO-ERA5.</p>
 
 <footer>trend &middot; Australian Antarctic Division &middot;
 <a href="https://github.com/AustralianAntarcticDivision/trend">source</a> &middot;
