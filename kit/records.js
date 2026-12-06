@@ -135,7 +135,8 @@ window.TREND_RECORDS = {
     metrics: {
       trend: { label: "Trend (C/decade)", lim: 1, type: "div", digits: 2 },
       anom:  { label: "Last 12 months vs 1991-2020 (C)", lim: 3, type: "div", digits: 2 },
-      mean:  { label: "Mean temperature (C)", type: "seq", digits: 1 }
+      // diverging about 0 C, so cold reads blue and hot red
+      mean:  { label: "Mean temperature (C)", lim: 40, type: "div", digits: 1 }
     },
     // three statistics of the same 24 hourly ERA5 2 m temperatures per
     // UTC day, each its own store (sums/<source>/)
