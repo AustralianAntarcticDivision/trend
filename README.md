@@ -1,8 +1,8 @@
 # trend
 
-Landing page and presentation home for the trend family of ocean
-climate records: daily
-satellite fields reduced to exact, mergeable statistics on S2 level-5
+Landing page and presentation home for the trend family of climate
+records (the ocean, and near-surface air): daily satellite and
+reanalysis fields reduced to exact, mergeable statistics on S2 level-5
 cells, kept current on Pawsey.
 
 | record | sources | site | repo |
@@ -11,6 +11,7 @@ cells, kept current on Pawsey.
 | sea level anomaly | Copernicus Marine DUACS L4 | https://mdsumner.github.io/trend.sla/ | [mdsumner/trend.sla](https://github.com/mdsumner/trend.sla) |
 | chlorophyll-a | ESA OC-CCI v6.0 | https://mdsumner.github.io/trend.chl/ | [mdsumner/trend.chl](https://github.com/mdsumner/trend.chl) |
 | sea ice | NSIDC sea ice concentration CDR | https://mdsumner.github.io/trend.ice/ | [mdsumner/trend.ice](https://github.com/mdsumner/trend.ice) |
+| air temperature | ERA5 2 m temperature (daily mean, max, min) | https://mdsumner.github.io/trend.t2m/ | [mdsumner/trend.t2m](https://github.com/mdsumner/trend.t2m) |
 
 Engine: [hypertidy/grist](https://github.com/hypertidy/grist).
 
@@ -19,13 +20,13 @@ nav); a new record gets a card on `docs/index.html` and a row above.
 
 ## The site kit
 
-All four sites share one look and one landing page, the S2 cell
+All five sites share one look and one landing page, the S2 cell
 explorer, from the kit in `kit/` (header and tabs, CSS, the family
 registry `records.js`, and the explorer, status, modes and mechanics
 modules). Each site carries a vendored copy and a small `site.js`; the
 kit is edited here and copied out with
 
-    tools/kit-sync ../trend.sst ../trend.sla ../trend.chl ../trend.ice
+    tools/kit-sync ../trend.sst ../trend.sla ../trend.chl ../trend.ice ../trend.t2m
 
 then committed in each site. See `kit/README.md` for the site config,
 views (Equal Earth by default, transverse Mercator for trend.ice) and

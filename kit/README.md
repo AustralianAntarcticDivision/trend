@@ -5,7 +5,7 @@ header, tab strip and set of page modules. This directory is the
 canonical copy. Sites serve a vendored copy (same-origin, no runtime
 dependency on this repo), written by
 
-    tools/kit-sync ../trend.sst ../trend.sla ../trend.chl ../trend.ice
+    tools/kit-sync ../trend.sst ../trend.sla ../trend.chl ../trend.ice ../trend.t2m
     tools/kit-sync --check ../trend.*      # drift report, writes nothing
 
 then committed in each site. `kit/VERSION` in a site records the hub
